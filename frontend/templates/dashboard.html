@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Solvency Compliance Tracker</title>
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <header class="bg-white shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <img src="/assets/logo.png" alt="App Logo" class="w-10 h-10">
+                <h1 class="text-xl font-bold text-gray-800">Insurer Dashboard</h1>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <select id="languageSelect" class="px-3 py-1 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500">
+                    <option value="en">English</option>
+                    <option value="sw">Swahili</option>
+                </select>
+                <a href="faq.html" class="bg-gray-200 hover:bg-gray-300 p-2 rounded-full">
+                    <i data-feather="help-circle"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <a href="input.html" class="bg-white rounded-lg shadow-md p-6 flex flex-col items-center text-center hover:shadow-lg transition duration-200">
+                <div class="bg-green-100 p-4 rounded-full mb-4">
+                    <i data-feather="edit-3" class="w-8 h-8 text-green-600"></i>
+                </div>
+                <h2 class="text-lg font-semibold text-gray-800 mb-2">Input Financial Data</h2>
+                <p class="text-gray-600">Submit your latest capital and liabilities information</p>
+            </a>
+            
+            <a href="compliance.html" class="bg-white rounded-lg shadow-md p-6 flex flex-col items-center text-center hover:shadow-lg transition duration-200">
+                <div class="bg-blue-100 p-4 rounded-full mb-4">
+                    <i data-feather="check-circle" class="w-8 h-8 text-blue-600"></i>
+                </div>
+                <h2 class="text-lg font-semibold text-gray-800 mb-2">View Compliance Status</h2>
+                <p class="text-gray-600">Check your current solvency compliance status</p>
+            </a>
+            
+            <a href="solvency.html" class="bg-white rounded-lg shadow-md p-6 flex flex-col items-center text-center hover:shadow-lg transition duration-200">
+                <div class="bg-purple-100 p-4 rounded-full mb-4">
+                    <i data-feather="bar-chart-2" class="w-8 h-8 text-purple-600"></i>
+                </div>
+                <h2 class="text-lg font-semibold text-gray-800 mb-2">View Dashboard</h2>
+                <p class="text-gray-600">Analyze your solvency trends and reports</p>
+            </a>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-md p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-lg font-semibold text-gray-800">Latest Compliance Status</h2>
+                <div class="flex items-center">
+                    <span id="syncStatus" class="text-sm px-2 py-1 rounded-full bg-yellow-100 text-yellow-800">Online</span>
+                </div>
+            </div>
+            
+            <div id="complianceBanner" class="flex items-center justify-between p-4 rounded-lg bg-green-100 border border-green-200">
+                <div class="flex items-center">
+                    <i data-feather="check-circle" class="w-6 h-6 text-green-600 mr-3"></i>
+                    <div>
+                        <h3 class="font-semibold text-green-800">Compliant</h3>
+                        <p class="text-sm text-green-700">Last updated: <span id="lastUpdated">2023-11-15 14:30</span></p>
+                    </div>
+                </div>
+                <a href="compliance.html" class="text-sm text-green-600 hover:text-green-800 font-medium">View Details</a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Language selection handler
+        document.getElementById('languageSelect').addEventListener('change', function() {
+            localStorage.setItem('language', this.value);
+        });
+
+        // Set initial language
+        if (!localStorage.getItem('language')) {
+            localStorage.setItem('language', 'en');
+        }
+        document.getElementById('languageSelect').value = localStorage.getItem('language');
+
+        // Check online/offline status
+        function updateOnlineStatus() {
+            const syncStatus = document.getElementById('syncStatus');
+            if (navigator.onLine) {
+                syncStatus.textContent = 'Online';
+                syncStatus.className = 'text-sm px-2 py-1 rounded-full bg-green-100 text-green-800';
+            } else {
+                syncStatus.textContent = 'Offline: Data Queued';
+                syncStatus.className = 'text-sm px-2 py-1 rounded-full bg-yellow-100 text-yellow-800';
+            }
+        }
+
+        window.addEventListener('online', updateOnlineStatus);
+        window.addEventListener('offline', updateOnlineStatus);
+        updateOnlineStatus();
+
+        // Mock data - in a real app this would come from an API
+        document.getElementById('lastUpdated').textContent = new Date().toLocaleString();
+
+        feather.replace();
+    </script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <style>
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        nav {
+            display: flex;
+            gap: 1rem;
+            background: #f0f0f0;
+            padding: 1rem;
+        }
+        nav button {
+            background: none;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        nav button.active {
+            font-weight: bold;
+            border-bottom: 2px solid #007bff;
+        }
+    </style>
+    <script>
+        // Role-based access check (example: only 'admin' allowed)
+        document.addEventListener('DOMContentLoaded', function() {
+            const userRole = localStorage.getItem('role');
+            if (userRole !== 'admin') {
+                window.location.href = '/login';
+            }
+            // Tab switching logic
+            const tabs = document.querySelectorAll('nav button');
+            const contents = document.querySelectorAll('.tab-content');
+            tabs.forEach((tab, idx) => {
+                tab.addEventListener('click', function() {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    contents.forEach(c => c.classList.remove('active'));
+                    tab.classList.add('active');
+                    contents[idx].classList.add('active');
+                });
+            });
+            // Activate first tab by default
+            if (tabs.length) {
+                tabs[0].classList.add('active');
+                contents[0].classList.add('active');
+            }
+        });
+    </script>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col items-center justify-center">
+    <div class="w-full max-w-2xl bg-white rounded-lg shadow-lg p-8 mt-10" data-aos="fade-in">
+        <div class="flex justify-center mb-4">
+            <img src="/assets/logo.png" alt="App Logo" class="w-20 h-20 mx-auto">
+        </div>
+        <h1 class="text-2xl font-bold text-gray-800 mb-6 text-center">Admin Panel</h1>
+        <nav class="flex justify-center mb-6">
+            <button type="button" class="px-4 py-2 text-gray-700 hover:text-green-600 focus:outline-none">User Management</button>
+            <button type="button" class="px-4 py-2 text-gray-700 hover:text-green-600 focus:outline-none">System Logs</button>
+            <button type="button" class="px-4 py-2 text-gray-700 hover:text-green-600 focus:outline-none">Settings</button>
+        </nav>
+        <div class="tab-content">
+            <!-- User Management Tab -->
+            <h2 class="text-xl font-semibold text-gray-700 mb-4">User Management</h2>
+            <div id="user-list" class="mb-6">
+                <!-- List users here -->
+            </div>
+            <form id="add-user-form" class="space-y-4">
+                <h3 class="text-lg font-medium text-gray-600 mb-2">Add User</h3>
+                <input type="text" name="username" placeholder="Username" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500">
+                <input type="email" name="email" placeholder="Email" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500">
+                <input type="password" name="password" placeholder="Password" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500">
+                <select name="role" required class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500">
+                    <option value="user">User</option>
+                    <option value="admin">Admin</option>
+                </select>
+                <button type="submit" class="w-full bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-4 rounded-md transition">Add User</button>
+            </form>
+            <!-- Edit/Delete logic would be handled by JavaScript or backend -->
+        </div>
+        <div class="tab-content">
+            <!-- System Logs Tab -->
+            <h2 class="text-xl font-semibold text-gray-700 mb-4">System Logs</h2>
+            <div id="logs" class="bg-gray-50 border border-gray-200 rounded-md p-4 min-h-[100px]">
+                <!-- Error logs will be loaded here -->
+            </div>
+        </div>
+        <div class="tab-content">
+            <!-- Settings Tab -->
+            <h2 class="text-xl font-semibold text-gray-700 mb-4">Settings</h2>
+            <form id="settings-form" class="space-y-4">
+                <label for="language" class="block text-gray-700 mb-1">Language:</label>
+                <select id="language" name="language" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500">
+                    <option value="en">English</option>
+                    <option value="fr">French</option>
+                    <option value="es">Spanish</option>
+                </select>
+                <button type="submit" class="w-full bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-4 rounded-md transition">Save</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

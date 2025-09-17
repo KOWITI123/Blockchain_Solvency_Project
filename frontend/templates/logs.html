@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blockchain Logs | Solvency Compliance Tracker</title>
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <header class="bg-white shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <a href="dashboard.html" class="text-gray-600 hover:text-gray-800">
+                    <i data-feather="arrow-left"></i>
+                </a>
+                <h1 class="text-xl font-bold text-gray-800">Blockchain Logs</h1>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <select id="languageSelect" class="px-3 py-1 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500">
+                    <option value="en">English</option>
+                    <option value="sw">Swahili</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 space-y-4 md:space-y-0">
+                <div class="relative w-full md:w-64">
+                    <input type="text" id="searchInput" placeholder="Search by date or status..." 
+                        class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500">
+                    <i data-feather="search" class="absolute left-3 top-2.5 text-gray-400"></i>
+                </div>
+                
+                <div class="flex space-x-2">
+                    <select id="statusFilter" class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500">
+                        <option value="">All Statuses</option>
+                        <option value="Compliant">Compliant</option>
+                        <option value="Non-Compliant">Non-Compliant</option>
+                    </select>
+                    <select id="dateFilter" class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500">
+                        <option value="">All Dates</option>
+                        <option value="30">Last 30 Days</option>
+                        <option value="90">Last 90 Days</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Capital (KES)</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Liabilities (KES)</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Solvency Ratio</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Transaction Hash</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200" id="logsTableBody">
+                        <!-- Logs will be inserted here by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="flex justify-between items-center mt-4">
+                <div class="text-sm text-gray-500">
+                    Showing <span id="showingFrom">1</span> to <span id="showingTo">5</span> of <span id="totalLogs">15</span> entries
+                </div>
+                <div class="flex space-x-2">
+                    <button id="prevPage" class="px-3 py-1 border border-gray-300 rounded-md text-gray-700 disabled:opacity-50" disabled>
+                        Previous
+                    </button>
+                    <button id="nextPage" class="px-3 py-1 border border-gray-300 rounded-md text-gray-700">
+                        Next
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Mock data for blockchain logs
+        const mockLogs = [
+            { date: '2023-11-15 14:30', capital: 500000000, liabilities: 400000000, ratio: 1.25, status: 'Compliant', hash: '0x4a3b...c2d1' },
+            { date: '2023-11-01 09:15', capital: 380000000, liabilities: 400000000, ratio: 0.95, status: 'Non-Compliant', hash: '0x5f2e...d3a4' },
+            { date: '2023-10-15 11:45', capital: 450000000, liabilities: 390000000, ratio: 1.15, status: 'Compliant', hash: '0x7b1c...e5f6' },
+            { date: '2023-09-30 16:20', capital: 420000000, liabilities: 410000000, ratio: 1.02, status: 'Compliant', hash: '0x3d9a...f7b8' },
+            { date: '2023-09-15 13:10', capital: 390000000, liabilities: 420000000, ratio: 0.93, status: 'Non-Compliant', hash: '0x2e8c...g9d0' },
+            { date: '2023-08-31 10:30', capital: 410000000, liabilities: 380000000, ratio: 1.08, status: 'Compliant', hash: '0x1f7b...h8e2' },
+            { date: '2023-08-15 14:45', capital: 430000000, liabilities: 390000000, ratio: 1.10, status: 'Compliant', hash: '0x0e6d...i7f3' },
+            { date: '2023-07-31 11:20', capital: 400000000, liabilities: 370000000, ratio: 1.08, status: 'Compliant', hash: '0x9c4a...j6e1' },
+            { date: '2023-07-15 09:30', capital: 390000000, liabilities: 360000000, ratio: 1.08, status: 'Compliant', hash: '0x8b3f...k5d0' },
+            { date: '2023-06-30 15:10', capital: 380000000, liabilities: 350000000, ratio: 1.09, status: 'Compliant', hash: '0x7a2e...l4c9' }
+        ];
+
+        // Language selection handler
+        document.getElementById('languageSelect').addEventListener('change', function() {
+            localStorage.setItem('language', this.value);
+        });
+
+        // Set initial language
+        if (!localStorage.getItem('language')) {
+            localStorage.setItem('language', 'en');
+        }
+        document.getElementById('languageSelect').value = localStorage.getItem('language');
+
+        // Pagination variables
+        let currentPage = 1;
+        const logsPerPage = 5;
+
+        // Function to format KES values
+        function formatKES(value) {
+            return new Intl.NumberFormat('en-KE', { style: 'decimal' }).format(value);
+        }
+
+        // Function to render logs table
+        function renderLogs(logs, page = 1) {
+            const tableBody = document.getElementById('logsTableBody');
+            tableBody.innerHTML = '';
+
+            const startIndex = (page - 1) * logsPerPage;
+            const endIndex = Math.min(startIndex + logsPerPage, logs.length);
+            const paginatedLogs = logs.slice(startIndex, endIndex);
+
+            paginatedLogs.forEach(log => {
+                const row = document.createElement('tr');
+                
+                // Status color
+                const statusColor = log.status === 'Compliant' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800';
+                
+                row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${log.date}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${formatKES(log.capital)}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${formatKES(log.liabilities)}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium ${log.ratio >= 1.0 ? 'text-green-600' : 'text-red-600'}">${log.ratio.toFixed(2)}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${statusColor}">
+                            ${log.status}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-blue-600 hover:text-blue-800">
+                        <a href="https://mumbai.polygonscan.com/tx/${log.hash}" target="_blank" class="flex items-center">
+                            ${log.hash} <i data-feather="external-link" class="w-3 h-3 ml-1"></i>
+                        </a>
+                    </td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+
+            // Update pagination info
+            document.getElementById('showingFrom').textContent = startIndex + 1;
+            document.getElementById('showingTo').textContent = endIndex;
+            document.getElementById('totalLogs').textContent = logs.length;
+
+            // Update pagination buttons
+            document.getElementById('prevPage').disabled = page === 1;
+            document.getElementById('nextPage').disabled = endIndex >= logs.length;
+
+            feather.replace();
+        }
+
+        // Function to filter logs
+        function filterLogs() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const statusFilter = document.getElementById('statusFilter').value;
+            const dateFilter = document.getElementById('dateFilter').value;
+
+            let filteredLogs = mockLogs.filter(log => {
+                // Search by date or status
+                const matchesSearch = log.date.toLowerCase().includes(searchTerm) || 
+                                    log.status.toLowerCase().includes(searchTerm);
+                
+                // Status filter
+                const matchesStatus = statusFilter ? log.status === statusFilter : true;
+                
+                // Date filter
+                let matchesDate = true;
+                if (dateFilter) {
+                    const days = parseInt(dateFilter);
+                    const logDate = new Date(log.date.split(' ')[0]);
+                    const cutoffDate = new Date();
+                    cutoffDate.setDate(cutoffDate.getDate() - days);
+                    matchesDate = logDate >= cutoffDate;
+                }
+                
+                return matchesSearch && matchesStatus && matchesDate;
+            });
+
+            // Reset to first page
+            currentPage = 1;
+            renderLogs(filteredLogs, currentPage);
+        }
+
+        // Event listeners
+        document.getElementById('searchInput').addEventListener('input', filterLogs);
+        document.getElementById('statusFilter').addEventListener('change', filterLogs);
+        document.getElementById('dateFilter').addEventListener('change', filterLogs);
+        document.getElementById('prevPage').addEventListener('click', () => {
+            if (currentPage > 1) {
+                currentPage--;
+                filterLogs();
+            }
+        });
+        document.getElementById('nextPage').addEventListener('click', () => {
+            currentPage++;
+            filterLogs();
+        });
+
+        // Initial render
+        renderLogs(mockLogs, currentPage);
+    </script>
+</body>
+</html>

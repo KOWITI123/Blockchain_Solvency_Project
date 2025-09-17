@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compliance Status | Solvency Compliance Tracker</title>
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <header class="bg-white shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <a href="dashboard.html" class="text-gray-600 hover:text-gray-800">
+                    <i data-feather="arrow-left"></i>
+                </a>
+                <h1 class="text-xl font-bold text-gray-800">Compliance Status</h1>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <select id="languageSelect" class="px-3 py-1 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500">
+                    <option value="en">English</option>
+                    <option value="sw">Swahili</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-lg font-semibold text-gray-800">Current Status</h2>
+                <span class="px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800">Updated: 2023-11-15</span>
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-center justify-between p-6 rounded-lg bg-green-50 border border-green-200 mb-6">
+                <div class="flex items-center mb-4 md:mb-0">
+                    <div class="bg-green-100 p-3 rounded-full mr-4">
+                        <i data-feather="check-circle" class="w-8 h-8 text-green-600"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-green-800">Compliant</h3>
+                        <p class="text-gray-600">Your solvency ratio meets IRA requirements</p>
+                    </div>
+                </div>
+                
+                <div class="text-center md:text-right">
+                    <p class="text-3xl font-bold text-green-600">1.25</p>
+                    <p class="text-gray-600">Solvency Ratio</p>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                    <h4 class="font-medium text-gray-700 mb-3">Capital Details</h4>
+                    <div class="space-y-3">
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Your Capital</span>
+                            <span class="font-medium">KES 500,000,000</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Minimum Required</span>
+                            <span class="font-medium">KES 400,000,000</span>
+                        </div>
+                        <div class="h-2 bg-gray-200 rounded-full overflow-hidden mt-2">
+                            <div class="h-full bg-green-500 rounded-full" style="width: 125%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                    <h4 class="font-medium text-gray-700 mb-3">Liabilities Details</h4>
+                    <div class="space-y-3">
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Your Liabilities</span>
+                            <span class="font-medium">KES 400,000,000</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Solvency Ratio</span>
+                            <span class="font-medium">1.25</span>
+                        </div>
+                        <div class="h-2 bg-gray-200 rounded-full overflow-hidden mt-2">
+                            <div class="h-full bg-green-500 rounded-full" style="width: 100%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow-md p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-lg font-semibold text-gray-800">Recent Alerts</h2>
+                <a href="logs.html" class="text-sm text-green-600 hover:text-green-800 font-medium flex items-center">
+                    View Blockchain Log <i data-feather="chevron-right" class="w-4 h-4 ml-1"></i>
+                </a>
+            </div>
+            
+            <div class="space-y-4">
+                <div class="p-4 border border-gray-200 rounded-lg">
+                    <div class="flex items-start">
+                        <div class="bg-green-100 p-2 rounded-full mr-3">
+                            <i data-feather="check" class="w-4 h-4 text-green-600"></i>
+                        </div>
+                        <div>
+                            <p class="text-gray-800">Compliant status confirmed. Solvency ratio: 1.25</p>
+                            <p class="text-sm text-gray-500 mt-1">15 Nov 2023, 14:30</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="p-4 border border-gray-200 rounded-lg">
+                    <div class="flex items-start">
+                        <div class="bg-red-100 p-2 rounded-full mr-3">
+                            <i data-feather="alert-triangle" class="w-4 h-4 text-red-600"></i>
+                        </div>
+                        <div>
+                            <p class="text-gray-800">Non-Compliant: Capital below KES 400M</p>
+                            <p class="text-sm text-gray-500 mt-1">1 Nov 2023, 09:15</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="p-4 border border-gray-200 rounded-lg">
+                    <div class="flex items-start">
+                        <div class="bg-green-100 p-2 rounded-full mr-3">
+                            <i data-feather="check" class="w-4 h-4 text-green-600"></i>
+                        </div>
+                        <div>
+                            <p class="text-gray-800">Compliant status confirmed. Solvency ratio: 1.15</p>
+                            <p class="text-sm text-gray-500 mt-1">15 Oct 2023, 11:45</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Language selection handler
+        document.getElementById('languageSelect').addEventListener('change', function() {
+            localStorage.setItem('language', this.value);
+        });
+
+        // Set initial language
+        if (!localStorage.getItem('language')) {
+            localStorage.setItem('language', 'en');
+        }
+        document.getElementById('languageSelect').value = localStorage.getItem('language');
+
+        feather.replace();
+    </script>
+</body>
+</html>

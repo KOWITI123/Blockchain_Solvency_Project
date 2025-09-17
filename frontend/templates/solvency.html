@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solvency Dashboard | Solvency Compliance Tracker</title>
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <header class="bg-white shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <a href="dashboard.html" class="text-gray-600 hover:text-gray-800">
+                    <i data-feather="arrow-left"></i>
+                </a>
+                <h1 class="text-xl font-bold text-gray-800">Solvency Dashboard</h1>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <select id="languageSelect" class="px-3 py-1 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500">
+                    <option value="en">English</option>
+                    <option value="sw">Swahili</option>
+                </select>
+                <button id="exportBtn" class="bg-green-600 hover:bg-green-700 text-white px-3 py-1 rounded-md text-sm flex items-center">
+                    <i data-feather="download" class="w-4 h-4 mr-1"></i> Export
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-lg font-semibold text-gray-800">Solvency Trends</h2>
+            <select id="timeRange" class="px-3 py-1 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-green-500">
+                <option value="30">Last 30 Days</option>
+                <option value="90">Last 90 Days</option>
+                <option value="180">Last 6 Months</option>
+                <option value="365">Last Year</option>
+            </select>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+            <canvas id="lineChart" height="300"></canvas>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">Capital vs Liabilities</h3>
+                <canvas id="barChart" height="250"></canvas>
+            </div>
+            
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4">Compliance Distribution</h3>
+                <canvas id="pieChart" height="250"></canvas>
+            </div>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow-md p-6">
+            <h3 class="text-lg font-semibold text-gray-800 mb-4">Summary Statistics</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <p class="text-gray-600 text-sm">Average Solvency Ratio</p>
+                    <p class="text-2xl font-bold text-green-600">1.18</p>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <p class="text-gray-600 text-sm">Total Submissions</p>
+                    <p class="text-2xl font-bold text-blue-600">24</p>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <p class="text-gray-600 text-sm">Compliant Days</p>
+                    <p class="text-2xl font-bold text-green-600">22</p>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <p class="text-gray-600 text-sm">Last Compliance Check</p>
+                    <p class="text-xl font-bold text-gray-800">15 Nov 2023</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Language selection handler
+        document.getElementById('languageSelect').addEventListener('change', function() {
+            localStorage.setItem('language', this.value);
+        });
+
+        // Set initial language
+        if (!localStorage.getItem('language')) {
+            localStorage.setItem('language', 'en');
+        }
+        document.getElementById('languageSelect').value = localStorage.getItem('language');
+
+        // Time range handler
+        document.getElementById('timeRange').addEventListener('change', function() {
+            // In a real app, we would fetch new data based on the selected range
+            updateCharts();
+        });
+
+        // Export button handler
+        document.getElementById('exportBtn').addEventListener('click', function() {
+            // In a real app, we would generate PDF/CSV
+            alert('Export functionality would generate a PDF/CSV report in a real implementation');
+        });
+
+        // Chart initialization
+        function updateCharts() {
+            // Line Chart - Solvency Ratio Over Time
+            const lineCtx = document.getElementById('lineChart').getContext('2d');
+            const lineChart = new Chart(lineCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Oct 15', 'Oct 22', 'Oct 29', 'Nov 5', 'Nov 12', 'Nov 15'],
+                    datasets: [{
+                        label: 'Solvency Ratio',
+                        data: [1.05, 1.12, 1.08, 1.15, 1.20, 1.25],
+                        borderColor: '#22C55E',
+                        backgroundColor: 'rgba(34, 197, 94, 0.1)',
+                        borderWidth: 2,
+                        tension: 0.3,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        tooltip: {
+                            mode: 'index',
+                            intersect: false,
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            min: 0.8,
+                            ticks: {
+                                callback: function(value) {
+                                    return value.toFixed(2);
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Bar Chart - Capital vs Liabilities
+            const barCtx = document.getElementById('barChart').getContext('2d');
+            const barChart = new Chart(barCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Oct', 'Nov'],
+                    datasets: [
+                        {
+                            label: 'Capital (KES M)',
+                            data: [450, 500],
+                            backgroundColor: '#3B82F6',
+                            borderRadius: 4
+                        },
+                        {
+                            label: 'Liabilities (KES M)',
+                            data: [390, 400],
+                            backgroundColor: '#EF4444',
+                            borderRadius: 4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return value + 'M';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Pie Chart - Compliance Distribution
+            const pieCtx = document.getElementById('pieChart').getContext('2d');
+            const pieChart = new Chart(pieCtx, {
+                type: 'pie',
+                data: {
+                    labels: ['Compliant', 'Non-Compliant'],
+                    datasets: [{
+                        data: [22, 2],
+                        backgroundColor: ['#22C55E', '#EF4444'],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.label || '';
+                                    const value = context.raw || 0;
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const percentage = Math.round((value / total) * 100);
+                                    return `${label}: ${value} days (${percentage}%)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Initialize charts when page loads
+        document.addEventListener('DOMContentLoaded', updateCharts);
+
+        feather.replace();
+    </script>
+</body>
+</html>
